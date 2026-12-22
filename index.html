@@ -79,9 +79,9 @@ body.shield main{filter:blur(24px)}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 const P=[
-{id:'dragon',name:'Dragon',cat:'Animals and Creatures',url:'./Dragon/base_basic_pbr.glb',fmt:'Software: Blender. Format: GLB. Presentation: PBR.',
+{id:'dragon',sf:'8a63e3c790be4baeaadeee1e29323715',name:'Dragon',cat:'Animals and Creatures',url:'./Dragon/base_basic_pbr.glb',fmt:'Software: Blender. Format: GLB. Presentation: PBR.',
 text:[['The asset','A creature model presented in real time, so you can inspect it from any side instead of relying on one chosen render.'],['What to look for','Turn the model to study its silhouette and proportions, then zoom in on how surface detail and materials respond to light.']]},
-{id:'john-cena',name:'John Cena',cat:'Human Characters / Fan Art',url:'./John%20Cena/base_basic_pbr.glb',fmt:'Software: Blender. Format: GLB.',
+{id:'john-cena',sf:'462a85440bbd4641b7852289fb98eab9',name:'John Cena',cat:'Human Characters / Fan Art',url:'./John%20Cena/base_basic_pbr.glb',fmt:'Software: Blender. Format: GLB.',
 text:[['The asset','A human character study made as fan art, shown as an interactive model.'],['What to look for','View the likeness from the front and in profile, then check proportions, clothing and materials up close.'],['Fan-art disclaimer','This is unofficial fan art. It is not affiliated with, endorsed by or sponsored by John Cena or any related organization.']]},
 {id:'robotic-arm',name:'Robotic Arm',cat:'Hard Surface Objects',url:'./Robotic%20Arm/base_basic_pbr.glb',fmt:'Software: Blender. Format: GLB.',
 text:[['The asset','A hard-surface model of a robotic arm, presented for close inspection of its mechanical design.'],['What to look for','Rotate around the joints and segments, and zoom in to judge edges, part separation and material treatment.']]}];
@@ -101,6 +101,10 @@ function fit(o){const b=new THREE.Box3().setFromObject(o),size=b.getSize(new THR
 function free(o){o.traverse(n=>{if(!n.isMesh)return;n.geometry.dispose();[].concat(n.material).forEach(m=>{for(const k in m)m[k]&&m[k].isTexture&&m[k].dispose();m.dispose()})})}
 
 function viewer(box,p){
+ if(p.sf){
+  box.innerHTML=`<iframe title="${p.name} 3D model" src="https://sketchfab.com/models/${p.sf}/embed?autostart=1&preload=1&ui_theme=dark&ui_hint=0&dnt=1${calm?'':'&autospin=0.2'}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>`;
+  return{stop(){box.innerHTML=''}}
+ }
  box.innerHTML='<canvas aria-label="Interactive 3D model. Drag left or right to rotate, scroll or pinch to zoom."></canvas><div class="msg" role="status">Loading model…</div>';
  const cv=box.firstChild,msg=box.lastChild;let st,dead=false,model,raf;
  try{st=stage(cv)}catch(e){msg.textContent='3D preview needs WebGL. Try another browser.';return{stop(){}}}
@@ -121,7 +125,7 @@ async function makeThumbs(){
  for(const p of P)try{const g=await new Promise((ok,no)=>loader().load(p.url,ok,undefined,no)),m=fit(g.scene);st.s.add(m);st.r.render(st.s,st.cam);p.thumb=st.r.domElement.toDataURL();st.s.remove(m);free(m);cards()}catch(e){p.fail=true;cards()}
  st.r.dispose();st.r.forceContextLoss()
 }
-function cards(){$('#cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}">${p.thumb?`<img src="${p.thumb}" alt="${p.name} 3D model">`:`<div class="ph mu">${p.fail?'Preview unavailable':'Rendering preview…'}</div>`}<h3>${p.name}</h3><span class="mu">${p.cat}</span></a>`).join('')}
+function cards(){$('#cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}">${p.thumb?`<img src="${p.thumb}" alt="${p.name} 3D model">`:`<div class="ph mu">${p.fail?(p.sf?'Open to view in 3D':'Preview unavailable'):'Rendering preview…'}</div>`}<h3>${p.name}</h3><span class="mu">${p.cat}</span></a>`).join('')}
 $('#cats').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><h3>${p.cat}</h3><span class="mu">${p.name}</span></a>`).join('');
 $('#sv').innerHTML=[['3D character modeling','Human characters in realistic or stylized directions.'],['Creature modeling','Animals and imagined creatures with organic sculpting.'],['Product modeling','Single product assets for clear visual presentation.'],['Hard-surface modeling','Mechanical forms, devices and machinery.'],['Vehicle modeling','Individual vehicle assets.'],['Furniture modeling','Standalone furniture pieces.'],['Architectural assets','Architectural elements and modular parts.'],['Clothing and accessories','Garments and wearable details.'],['Props and tools','Weapons, tools and other props.'],['Environment assets','Individual objects and modular elements.']].map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="mu">${b}</p></div>`).join('');
 
@@ -131,7 +135,7 @@ function route(){
  live&&live.stop();live=null;
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(p?'portfolio':id)));
- if(p){$('#pn').textContent=p.name;$('#pm').textContent=p.cat+'. '+p.fmt;$('#story').innerHTML=p.text.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('')}
+ if(p){$('#pn').textContent=p.name;$('#pm').textContent=p.cat+'. '+p.fmt;$('#story').innerHTML=p.text.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('')+(p.sf?`<p class="mu"><a href="https://sketchfab.com/3d-models/${p.id}-3d-model-${p.sf}" target="_blank" rel="noopener nofollow">${p.name} 3D Model</a> by <a href="https://sketchfab.com/MutualDoctor7977" target="_blank" rel="noopener nofollow">MutualDoctor7977</a> on Sketchfab</p>`:'');$('#reset').hidden=$('#spin').hidden=!!p.sf}
  const box=p?$('#viewer'):id==='home'?$('#hero'):null;
  if(box){if(window.THREE&&THREE.OrbitControls)live=viewer(box,p||P[0]);else box.innerHTML='<div class="msg">The 3D library did not load. Check your connection and refresh.</div>'}
  if(id==='portfolio'){cards();makeThumbs()}
@@ -154,5 +158,5 @@ const shield=on=>document.body.classList.toggle('shield',on);
 addEventListener('keydown',e=>{const k=e.key.toLowerCase(),m=e.ctrlKey||e.metaKey;
  if(k==='f12'||(m&&['p','s','u'].includes(k))||(m&&(e.shiftKey||e.altKey)&&['i','j','c'].includes(k))){e.preventDefault();e.stopPropagation()}},true);
 addEventListener('keyup',e=>{if(e.key==='PrintScreen'){shield(true);navigator.clipboard?.writeText('').catch(()=>{});setTimeout(()=>shield(false),1500)}});
-addEventListener('blur',()=>shield(true));addEventListener('focus',()=>shield(false));addEventListener('pointerdown',()=>shield(false));
+addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName!=='IFRAME')shield(true)}));addEventListener('focus',()=>shield(false));addEventListener('pointerdown',()=>shield(false));
 </script></body></html>
