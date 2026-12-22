@@ -4,23 +4,23 @@
 <meta name="description" content="3D asset portfolio of R. Rizwinth, Sri Lanka. Blender creature, character and hard-surface models.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08090b;--b2:#111317;--c:#17191e;--t:#f5f5f5;--m:#999da5;--a:#ff6b35;--l:#262a31}
+:root{--bg:#000;--b2:#111317;--c:#17191e;--t:#f5f5f5;--m:#999da5;--a:#ff6b35;--l:#262a31}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 body{background:var(--bg);color:var(--t);font:400 16px/1.7 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
 h1,h2,h3,.logo{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1}
 h1{font-size:clamp(3.2rem,11vw,7.5rem);letter-spacing:-.04em}h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:24px}h3{font-size:1.25rem;margin-bottom:8px}
 a{color:inherit}p{max-width:65ch;margin-bottom:14px}.mu{color:var(--m)}
-header{position:sticky;top:0;z-index:5;background:#08090bee;border-bottom:1px solid var(--l);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:14px 5vw}
+header{position:sticky;top:0;z-index:5;background:#000e;border-bottom:1px solid var(--l);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:14px 5vw}
 .logo{font-weight:700;font-size:1.3rem;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}nav a{color:var(--m);text-decoration:none}nav a.on,nav a:hover{color:var(--a)}
 main>section{padding:64px 5vw;max-width:1280px;margin:auto}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px;align-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;margin:24px 0}
 .card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:20px;text-decoration:none;transition:border-color .2s}a.card:hover{border-color:var(--a)}
-.card img,.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;margin-bottom:14px;background:radial-gradient(#242830,#101216);border-radius:8px}
+.card img,.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;margin-bottom:14px;background:#000;border-radius:8px}
 .btn{display:inline-block;border:1px solid var(--l);border-radius:8px;padding:10px 18px;margin:6px 6px 0 0;background:var(--c);color:var(--t);font:500 14px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .btn.p{background:var(--a);border-color:var(--a);color:#111}:focus-visible{outline:2px solid var(--a);outline-offset:3px}
-.view{position:relative;height:min(70vh,600px);min-height:340px;background:radial-gradient(circle at 50% 40%,#262b34,#0c0d10 75%);border:1px solid var(--l);border-radius:18px;overflow:hidden}
+.view{position:relative;height:min(70vh,600px);min-height:340px;background:#000;border:1px solid var(--l);border-radius:18px;overflow:hidden}
 .view canvas{width:100%;height:100%;display:block;touch-action:none}
 .msg{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--m);font-size:14px;pointer-events:none;padding:0 12px}
 input,textarea{display:block;width:100%;margin:4px 0 14px;padding:12px;background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:8px;font:inherit}
@@ -33,6 +33,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,
 .view::after{right:14px;top:12px}#cards .card{position:relative}#cards .card::after{right:30px;top:28px}
 body.shield main{filter:blur(24px)}
 @media print{body{display:none!important}}
+.card iframe{display:block;width:100%;aspect-ratio:4/3;border:0;background:#000;border-radius:8px;margin-bottom:14px;pointer-events:none}
 </style></head><body>
 <header><a class="logo" href="#home">RizKa®</a><nav aria-label="Main"><a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#cv">CV</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header>
 <main>
@@ -100,9 +101,10 @@ function stage(canvas){
 function fit(o){const b=new THREE.Box3().setFromObject(o),size=b.getSize(new THREE.Vector3()),k=2/(size.length()||1),g=new THREE.Group();o.position.sub(b.getCenter(new THREE.Vector3()));g.add(o);g.scale.setScalar(k);return g}
 function free(o){o.traverse(n=>{if(!n.isMesh)return;n.geometry.dispose();[].concat(n.material).forEach(m=>{for(const k in m)m[k]&&m[k].isTexture&&m[k].dispose();m.dispose()})})}
 
+const sfURL=p=>`https://sketchfab.com/models/${p.sf}/embed?autostart=1&preload=1&transparent=1&dnt=1&ui_theme=dark&ui_hint=0&ui_infos=0&ui_watermark=0&ui_watermark_link=0&ui_controls=0&ui_stop=0&ui_help=0&ui_settings=0&ui_inspector=0&ui_annotations=0&ui_vr=0&ui_ar=0${calm?'':'&autospin=0.2'}`;
 function viewer(box,p){
  if(p.sf){
-  box.innerHTML=`<iframe title="${p.name} 3D model" src="https://sketchfab.com/models/${p.sf}/embed?autostart=1&preload=1&ui_theme=dark&ui_hint=0&dnt=1${calm?'':'&autospin=0.2'}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>`;
+  box.innerHTML=`<iframe title="${p.name} 3D model" src="${sfURL(p)}" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>`;
   return{stop(){box.innerHTML=''}}
  }
  box.innerHTML='<canvas aria-label="Interactive 3D model. Drag left or right to rotate, scroll or pinch to zoom."></canvas><div class="msg" role="status">Loading model…</div>';
@@ -122,10 +124,14 @@ async function makeThumbs(){
  if(thumbs||!window.THREE)return;thumbs=true;let st;
  try{st=stage(document.createElement('canvas'))}catch(e){return}
  st.r.setSize(640,480,false);st.cam.position.set(1.1,.6,3.4);st.cam.lookAt(0,0,0);
- for(const p of P)try{const g=await new Promise((ok,no)=>loader().load(p.url,ok,undefined,no)),m=fit(g.scene);st.s.add(m);st.r.render(st.s,st.cam);p.thumb=st.r.domElement.toDataURL();st.s.remove(m);free(m);cards()}catch(e){p.fail=true;cards()}
+ for(const p of P.filter(x=>!x.sf))try{const g=await new Promise((ok,no)=>loader().load(p.url,ok,undefined,no)),m=fit(g.scene);st.s.add(m);st.r.render(st.s,st.cam);p.thumb=st.r.domElement.toDataURL();st.s.remove(m);free(m);cards()}catch(e){p.fail=true;cards()}
  st.r.dispose();st.r.forceContextLoss()
 }
-function cards(){$('#cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}">${p.thumb?`<img src="${p.thumb}" alt="${p.name} 3D model">`:`<div class="ph mu">${p.fail?(p.sf?'Open to view in 3D':'Preview unavailable'):'Rendering preview…'}</div>`}<h3>${p.name}</h3><span class="mu">${p.cat}</span></a>`).join('')}
+function cards(){
+ const g=$('#cards');
+ if(!g.children.length)g.innerHTML=P.map(p=>`<a class="card" href="#${p.id}">${p.sf?`<iframe title="${p.name} 3D model" src="${sfURL(p)}" tabindex="-1" allow="autoplay"></iframe>`:'<div class="ph mu">Rendering preview…</div>'}<h3>${p.name}</h3><span class="mu">${p.cat}</span></a>`).join('');
+ P.forEach((p,i)=>{const e=g.children[i].querySelector('.ph');if(!e||e.tagName==='IMG')return;if(p.thumb)e.outerHTML=`<img class="ph" src="${p.thumb}" alt="${p.name} 3D model">`;else if(p.fail)e.textContent='Preview unavailable'});
+}
 $('#cats').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><h3>${p.cat}</h3><span class="mu">${p.name}</span></a>`).join('');
 $('#sv').innerHTML=[['3D character modeling','Human characters in realistic or stylized directions.'],['Creature modeling','Animals and imagined creatures with organic sculpting.'],['Product modeling','Single product assets for clear visual presentation.'],['Hard-surface modeling','Mechanical forms, devices and machinery.'],['Vehicle modeling','Individual vehicle assets.'],['Furniture modeling','Standalone furniture pieces.'],['Architectural assets','Architectural elements and modular parts.'],['Clothing and accessories','Garments and wearable details.'],['Props and tools','Weapons, tools and other props.'],['Environment assets','Individual objects and modular elements.']].map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="mu">${b}</p></div>`).join('');
 
@@ -135,11 +141,10 @@ function route(){
  live&&live.stop();live=null;
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(p?'portfolio':id)));
- if(p){$('#pn').textContent=p.name;$('#pm').textContent=p.cat+'. '+p.fmt;$('#story').innerHTML=p.text.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('')+(p.sf?`<p class="mu"><a href="https://sketchfab.com/3d-models/${p.id}-3d-model-${p.sf}" target="_blank" rel="noopener nofollow">${p.name} 3D Model</a> by <a href="https://sketchfab.com/MutualDoctor7977" target="_blank" rel="noopener nofollow">MutualDoctor7977</a> on Sketchfab</p>`:'');$('#reset').hidden=$('#spin').hidden=!!p.sf}
+ if(p){$('#pn').textContent=p.name;$('#pm').textContent=p.cat+'. '+p.fmt;$('#story').innerHTML=p.text.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join('');$('#reset').hidden=$('#spin').hidden=!!p.sf}
  const box=p?$('#viewer'):id==='home'?$('#hero'):null;
  if(box){if(window.THREE&&THREE.OrbitControls)live=viewer(box,p||P[0]);else box.innerHTML='<div class="msg">The 3D library did not load. Check your connection and refresh.</div>'}
- if(id==='portfolio'){cards();makeThumbs()}
- $('#spin').textContent='Auto-rotate: '+(calm?'off':'on');$('#spin').setAttribute('aria-pressed',!calm);scrollTo(0,0)
+  $('#spin').textContent='Auto-rotate: '+(calm?'off':'on');$('#spin').setAttribute('aria-pressed',!calm);scrollTo(0,0)
 }
 $('#reset').onclick=()=>live?.c?.reset();
 $('#spin').onclick=e=>{if(!live?.c)return;const on=live.c.autoRotate=!live.c.autoRotate;e.target.textContent='Auto-rotate: '+(on?'on':'off');e.target.setAttribute('aria-pressed',on)};
@@ -151,7 +156,7 @@ $('#form').onsubmit=e=>{
  if(via==='app')location.href=url;else{const w=window.open(url,'_blank');if(w)w.opener=null;else location.href=url}
  $('#sent').textContent=via==='app'?'If nothing opened, this device has no email app. Use Gmail or WhatsApp.':'Draft opened. Press send there to deliver it.'
 };
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route();cards();makeThumbs();
 // Copy deterrents. These slow down casual copying; they cannot block screenshots.
 ['contextmenu','dragstart','copy'].forEach(t=>addEventListener(t,e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()},true));
 const shield=on=>document.body.classList.toggle('shield',on);
